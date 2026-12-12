@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Web Opener</title>
+<meta name="claude:search" content="Une app qui liste des sites web (mavyro.lovable.app, mavyrai.lovable.app) sous forme de cartes cliquables pour les ouvrir d'un clic dans un nouvel onglet. Design sombre type tableau de bord, avec icône de lien externe et nom de domaine affiché pour chaque site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-hover: #1f232c;
+    --border: #262b35;
+    --text: #e8eaed;
+    --text-dim: #9aa0ac;
+    --accent: #5b8cff;
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 32px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  p.subtitle {
+    color: var(--text-dim);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .grid {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .site-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+  }
+  .site-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+  }
+  .site-card:active {
+    transform: scale(0.98);
+  }
+  .site-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .favicon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), #8f6bff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+  }
+  .site-info {
+    min-width: 0;
+  }
+  .site-name {
+    font-weight: 600;
+    font-size: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .site-url {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .arrow {
+    flex-shrink: 0;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+  }
+  .add-note {
+    margin-top: 28px;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    text-align: center;
+    max-width: 420px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Mes sites</h1>
+    <p class="subtitle">Ouvre rapidement tes projets web</p>
+  </header>
+
+  <div class="grid" id="siteGrid"></div>
+
+  <p class="add-note">Clique sur une carte pour ouvrir le site dans un nouvel onglet.</p>
+
+  <script>
+    const sites = [
+      { name: "MAVYRO", url: "https://mavyro.lovable.app" },
+      { name: "MAVYRAI", url: "https://mavyrai.lovable.app" }
+    ];
+
+    function initials(name) {
+      return name.slice(0, 2).toUpperCase();
+    }
+
+    function hostname(url) {
+      try {
+        return new URL(url).hostname;
+      } catch (e) {
+        return url;
+      }
+    }
+
+    const grid = document.getElementById("siteGrid");
+    sites.forEach(site => {
+      const a = document.createElement("a");
+      a.className = "site-card";
+      a.href = site.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      a.innerHTML = `
+        <div class="site-left">
+          <div class="favicon">${initials(site.name)}</div>
+          <div class="site-info">
+            <div class="site-name">${site.name}</div>
+            <div class="site-url">${hostname(site.url)}</div>
+          </div>
+        </div>
+        <div class="arrow">&#8599;</div>
+      `;
+      grid.appendChild(a);
+    });
+  </script>
+</body>
+</html>
